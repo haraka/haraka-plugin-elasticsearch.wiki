@@ -36,7 +36,7 @@ curl -XPUT "$ESA_URL/_cluster/settings" -H 'Content-Type: application/json' -d'
 The following commands rolls up the April 2022 daily indexes into a single monthly index and then deletes the daily indexes. That reduces the number of shards by a factor of 30.
 
 ```sh
-url -XPOST --insecure "$ES_URL/_reindex?pretty" -H 'Content-Type: application/json' -d'
+curl -XPOST --insecure "$ES_URL/_reindex?pretty" -H 'Content-Type: application/json' -d'
 {
     "conflicts": "proceed",
     "source": {
