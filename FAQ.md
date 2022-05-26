@@ -24,8 +24,10 @@ When you see the above error message in your logs, you need to:
 
 #### A2: Raise the shard limit
 
+```sh
 curl -XPUT "$ESA_URL/_cluster/settings" -H 'Content-Type: application/json' -d'
 { "persistent" : { "action.search.shard_count.limit" : "4500" } }'
+```
 
 ----
 
