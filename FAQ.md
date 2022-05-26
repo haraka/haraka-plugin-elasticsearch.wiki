@@ -59,3 +59,19 @@ curl -XPUT --insecure "$ESA_URL/_cluster/settings" -H 'Content-type: application
 { "persistent" : { "action.destructive_requires_name": false }}'
 ```
 
+----
+
+### Q: How to increase total fields
+
+```sh
+curl -XPUT "$ESA_URL/smtp-*/_settings" -H 'Content-Type: application/json' -d'
+{
+    "index" : {
+        "mapping" : {
+            "total_fields" : {
+                "limit" : "100000"
+            }
+        }
+    }
+}'
+```
