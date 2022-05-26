@@ -5,6 +5,8 @@ export ES_URL=https://haraka:pass@elasticsearch:9200
 export ESA_URL=https://admin:pass@elasticsearch:9200
 ```
 
+----
+
 ### E: maximum normal shards open
 
 > this cluster currently has [1000]/[1000] maximum normal shards open
@@ -14,15 +16,18 @@ When you see the above error message in your logs, you need to:
     - reduce the number of shards in your cluster
     - increase your clusters shard limits.
 
+----
+
 ### Q: How to increase the cluster shards
 
 #### A1: Add another host to the cluster
 
-#### A2: Raise the limit
+#### A2: Raise the shard limit
 
 curl -XPUT "$ESA_URL/_cluster/settings" -H 'Content-Type: application/json' -d'
 { "persistent" : { "action.search.shard_count.limit" : "4500" } }'
 
+----
 
 ### Q: How to reduce the number of shards
 
