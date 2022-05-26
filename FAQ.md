@@ -50,4 +50,10 @@ curl -XPOST --insecure "$ES_URL/_reindex?pretty" -H 'Content-Type: application/j
 curl -XDELETE --insecure "$ESA_URL/smtp-transaction-2022-04-*"
 ```
 
+Newer versions of ES require this setting to be changed so that admins can delete daily indexes with a wildcard:
+
+```sh
+curl -XPUT --insecure "$ESA_URL/_cluster/settings" -H 'Content-type: application/json' -d'
+{ "persistent" : { "action.destructive_requires_name": false }}'
+```
 
