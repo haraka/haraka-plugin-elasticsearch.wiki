@@ -1,3 +1,9 @@
+## What size shards are optimal?
+
+From the [Elasticsearch 8 Docs](https://www.elastic.co/guide/en/elasticsearch/reference/current/size-your-shards.html), you should aim for shards with up to 200M documents or with sizes of 10-50GB.
+
+----
+
 ### Shortcuts for subsequent ES commands
 
 ```sh
